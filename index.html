@@ -1,0 +1,1202 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Dokja Dev — Jasa Website, Server & Gaming Murah</title>
+<meta name="description" content="Dokja Dev - Jasa pembuatan website murah 30-60k, setup server Discord/Minecraft 50k, skin Minecraft 15k, akun Roblox tersedia." />
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Space+Grotesk:wght@500;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+/* ============ RESET & BASE ============ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#03030a;
+  --bg-2:#070716;
+  --purple:#8b5cf6;
+  --purple-bright:#a855f7;
+  --blue:#3b82f6;
+  --blue-bright:#60a5fa;
+  --cyan:#22d3ee;
+  --text:#e7e9ff;
+  --text-dim:#9aa0c7;
+  --card:rgba(20,18,45,0.55);
+  --card-hover:rgba(28,24,60,0.75);
+  --border:rgba(139,92,246,0.25);
+  --shadow-purple:0 10px 40px rgba(139,92,246,0.25);
+  --gradient:linear-gradient(135deg,#8b5cf6 0%,#3b82f6 100%);
+  --gradient-bright:linear-gradient(135deg,#a855f7 0%,#60a5fa 100%);
+}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Inter',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  overflow-x:hidden;
+  line-height:1.6;
+  position:relative;
+  min-height:100vh;
+}
+h1,h2,h3,h4,.brand{font-family:'Orbitron',sans-serif;letter-spacing:.5px}
+section{position:relative;z-index:2}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+
+/* ============ BLACK HOLE BACKGROUND ============ */
+#blackhole-canvas{
+  position:fixed;
+  inset:0;
+  width:100%;
+  height:100%;
+  z-index:0;
+  background:radial-gradient(ellipse at center,#0a0a1f 0%,#03030a 70%,#000 100%);
+}
+.bg-stars{
+  position:fixed;inset:0;z-index:1;pointer-events:none;
+  background-image:
+    radial-gradient(1px 1px at 20% 30%,#fff,transparent),
+    radial-gradient(1px 1px at 80% 70%,#fff,transparent),
+    radial-gradient(1px 1px at 45% 85%,#fff,transparent),
+    radial-gradient(2px 2px at 60% 20%,rgba(255,255,255,.7),transparent),
+    radial-gradient(1px 1px at 90% 40%,#fff,transparent),
+    radial-gradient(1px 1px at 15% 65%,rgba(167,139,250,.8),transparent),
+    radial-gradient(1px 1px at 75% 90%,rgba(96,165,250,.7),transparent);
+  background-size:600px 600px;
+  animation:twinkle 6s ease-in-out infinite alternate;
+  opacity:.6;
+}
+@keyframes twinkle{from{opacity:.3}to{opacity:.8}}
+
+/* ============ NAVBAR ============ */
+.navbar{
+  position:fixed;top:0;left:0;right:0;
+  z-index:100;
+  padding:18px 6%;
+  display:flex;align-items:center;justify-content:space-between;
+  background:rgba(3,3,10,0.65);
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--border);
+  transition:all .3s ease;
+}
+.brand{
+  font-size:1.4rem;font-weight:900;
+  background:var(--gradient-bright);
+  -webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;
+  text-shadow:0 0 20px rgba(139,92,246,.5);
+}
+.brand span{color:var(--text);-webkit-text-fill-color:var(--text);font-weight:500;margin-left:4px}
+.nav-menu{display:flex;gap:32px;list-style:none}
+.nav-menu a{
+  font-family:'Space Grotesk',sans-serif;
+  font-weight:500;font-size:.95rem;
+  color:var(--text-dim);
+  position:relative;padding:6px 0;
+  transition:color .25s;
+}
+.nav-menu a:hover{color:var(--text)}
+.nav-menu a::after{
+  content:'';position:absolute;left:0;bottom:0;
+  width:0;height:2px;background:var(--gradient);
+  transition:width .25s;
+}
+.nav-menu a:hover::after{width:100%}
+.nav-right{display:flex;align-items:center;gap:18px}
+.cart-btn{
+  position:relative;
+  width:42px;height:42px;border-radius:50%;
+  background:rgba(139,92,246,.12);
+  border:1px solid var(--border);
+  display:grid;place-items:center;
+  transition:all .25s;
+}
+.cart-btn:hover{background:rgba(139,92,246,.25);transform:translateY(-2px)}
+.cart-btn svg{width:20px;height:20px;stroke:var(--purple-bright)}
+.cart-badge{
+  position:absolute;top:-4px;right:-4px;
+  min-width:20px;height:20px;padding:0 5px;
+  background:var(--gradient-bright);
+  border-radius:10px;
+  font-size:.7rem;font-weight:700;color:#fff;
+  display:grid;place-items:center;
+  box-shadow:0 0 10px rgba(168,85,247,.7);
+  transform:scale(0);transition:transform .3s cubic-bezier(.5,1.6,.5,1);
+}
+.cart-badge.show{transform:scale(1)}
+.hamburger{display:none;flex-direction:column;gap:5px;width:28px}
+.hamburger span{height:2px;background:var(--text);border-radius:2px;transition:.3s}
+.hamburger.active span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.hamburger.active span:nth-child(2){opacity:0}
+.hamburger.active span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+/* ============ HERO ============ */
+.hero{
+  min-height:100vh;
+  display:flex;align-items:center;justify-content:center;
+  padding:120px 6% 80px;
+  text-align:center;
+  position:relative;
+}
+.hero-inner{max-width:900px}
+.hero-tag{
+  display:inline-block;
+  padding:6px 18px;
+  border:1px solid var(--border);
+  border-radius:50px;
+  font-family:'Space Grotesk',sans-serif;
+  font-size:.85rem;letter-spacing:1.5px;
+  color:var(--purple-bright);
+  background:rgba(139,92,246,.08);
+  margin-bottom:24px;
+  text-transform:uppercase;
+}
+.hero h1{
+  font-size:clamp(2.5rem,7vw,5rem);
+  font-weight:900;line-height:1.05;
+  margin-bottom:24px;
+}
+.hero h1 .grad{
+  background:var(--gradient-bright);
+  -webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 0 30px rgba(168,85,247,.4));
+}
+.hero p{
+  font-size:1.15rem;color:var(--text-dim);
+  max-width:680px;margin:0 auto 40px;
+}
+.hero-cta{display:flex;gap:18px;justify-content:center;flex-wrap:wrap}
+.btn{
+  display:inline-flex;align-items:center;gap:10px;
+  padding:14px 32px;border-radius:50px;
+  font-family:'Space Grotesk',sans-serif;
+  font-weight:600;font-size:1rem;
+  transition:all .3s;
+  position:relative;overflow:hidden;
+}
+.btn-primary{
+  background:var(--gradient-bright);
+  color:#fff;
+  box-shadow:var(--shadow-purple);
+}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 15px 50px rgba(168,85,247,.5)}
+.btn-outline{
+  background:transparent;
+  border:1px solid var(--border);
+  color:var(--text);
+}
+.btn-outline:hover{background:rgba(139,92,246,.15);border-color:var(--purple)}
+.hero-stats{
+  display:flex;gap:48px;justify-content:center;
+  margin-top:60px;flex-wrap:wrap;
+}
+.stat{text-align:center}
+.stat-num{
+  font-family:'Orbitron',sans-serif;
+  font-size:2.2rem;font-weight:700;
+  background:var(--gradient-bright);
+  -webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+.stat-label{font-size:.85rem;color:var(--text-dim);text-transform:uppercase;letter-spacing:1px}
+
+/* ============ SECTIONS ============ */
+.section{padding:100px 6%}
+.section-head{text-align:center;max-width:700px;margin:0 auto 60px}
+.section-tag{
+  font-family:'Space Grotesk',sans-serif;
+  font-size:.85rem;letter-spacing:2px;
+  color:var(--blue-bright);text-transform:uppercase;
+  display:block;margin-bottom:14px;
+}
+.section-title{
+  font-size:clamp(2rem,4vw,3rem);
+  font-weight:700;margin-bottom:18px;
+}
+.section-title .grad{
+  background:var(--gradient-bright);
+  -webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+.section-sub{color:var(--text-dim);font-size:1.05rem}
+
+/* ============ PRODUCT GRID ============ */
+.product-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(290px,1fr));
+  gap:28px;max-width:1200px;margin:0 auto;
+}
+.product-card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:20px;
+  padding:32px 28px;
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+  transition:all .35s cubic-bezier(.2,.8,.2,1);
+  position:relative;overflow:hidden;
+}
+.product-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:3px;
+  background:var(--gradient);
+  transform:scaleX(0);transform-origin:left;
+  transition:transform .35s;
+}
+.product-card:hover{
+  transform:translateY(-8px);
+  background:var(--card-hover);
+  border-color:rgba(139,92,246,.5);
+  box-shadow:var(--shadow-purple);
+}
+.product-card:hover::before{transform:scaleX(1)}
+.product-icon{
+  width:56px;height:56px;border-radius:14px;
+  background:rgba(139,92,246,.15);
+  display:grid;place-items:center;
+  margin-bottom:20px;
+}
+.product-icon svg{width:28px;height:28px;stroke:var(--purple-bright);fill:none;stroke-width:2}
+.product-name{
+  font-family:'Space Grotesk',sans-serif;
+  font-size:1.4rem;font-weight:700;
+  margin-bottom:10px;
+}
+.product-desc{color:var(--text-dim);font-size:.95rem;margin-bottom:20px;min-height:48px}
+.product-price{
+  font-family:'Orbitron',sans-serif;
+  font-size:1.5rem;font-weight:700;
+  background:var(--gradient-bright);
+  -webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;
+  margin-bottom:20px;
+}
+.product-price small{
+  font-size:.85rem;color:var(--text-dim);
+  -webkit-text-fill-color:var(--text-dim);font-weight:400;
+}
+.btn-add{
+  width:100%;padding:12px;
+  background:rgba(139,92,246,.15);
+  border:1px solid var(--border);
+  border-radius:12px;
+  font-family:'Space Grotesk',sans-serif;
+  font-weight:600;font-size:.95rem;
+  color:var(--text);
+  transition:all .25s;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+}
+.btn-add:hover{background:var(--gradient-bright);border-color:transparent;color:#fff}
+.btn-add svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2}
+
+/* ============ ROBLOX TIER CARDS ============ */
+.tier-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(290px,1fr));
+  gap:28px;max-width:1200px;margin:0 auto;
+  align-items:stretch;
+}
+.tier-card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:22px;
+  padding:36px 28px;
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+  position:relative;
+  transition:all .35s;
+  display:flex;flex-direction:column;
+}
+.tier-card.featured{
+  border-color:var(--purple-bright);
+  box-shadow:0 0 40px rgba(139,92,246,.3);
+  transform:scale(1.02);
+}
+.tier-card.featured::after{
+  content:'POPULAR';
+  position:absolute;top:-12px;left:50%;transform:translateX(-50%);
+  background:var(--gradient-bright);
+  padding:5px 16px;border-radius:20px;
+  font-family:'Space Grotesk',sans-serif;
+  font-size:.7rem;font-weight:700;letter-spacing:1.5px;
+  color:#fff;
+}
+.tier-card:hover{transform:translateY(-8px);border-color:var(--purple)}
+.tier-card.featured:hover{transform:translateY(-8px) scale(1.02)}
+.tier-name{
+  font-family:'Orbitron',sans-serif;
+  font-size:1.3rem;font-weight:700;
+  margin-bottom:8px;
+}
+.tier-tagline{color:var(--text-dim);font-size:.9rem;margin-bottom:22px}
+.tier-price{
+  font-family:'Orbitron',sans-serif;
+  font-size:2.4rem;font-weight:900;
+  background:var(--gradient-bright);
+  -webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;
+  margin-bottom:24px;
+}
+.tier-features{list-style:none;margin-bottom:28px;flex-grow:1}
+.tier-features li{
+  padding:10px 0;
+  display:flex;align-items:flex-start;gap:10px;
+  font-size:.92rem;color:var(--text-dim);
+  border-bottom:1px dashed rgba(139,92,246,.15);
+}
+.tier-features li:last-child{border-bottom:none}
+.tier-features li::before{
+  content:'✦';color:var(--purple-bright);font-weight:700;flex-shrink:0;
+}
+
+/* ============ STAFF ============ */
+.staff-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:32px;max-width:900px;margin:0 auto;
+}
+.staff-card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:24px;
+  padding:36px 28px;
+  text-align:center;
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+  transition:all .35s;
+}
+.staff-card:hover{transform:translateY(-8px);border-color:var(--purple);box-shadow:var(--shadow-purple)}
+.staff-avatar{
+  width:110px;height:110px;border-radius:50%;
+  margin:0 auto 20px;
+  background:var(--gradient);
+  display:grid;place-items:center;
+  font-family:'Orbitron',sans-serif;
+  font-size:2.4rem;font-weight:900;color:#fff;
+  box-shadow:0 0 30px rgba(139,92,246,.5);
+  position:relative;
+}
+.staff-avatar::after{
+  content:'';position:absolute;inset:-3px;border-radius:50%;
+  background:var(--gradient-bright);
+  z-index:-1;opacity:.5;filter:blur(8px);
+}
+.staff-name{
+  font-family:'Orbitron',sans-serif;
+  font-size:1.4rem;font-weight:700;
+  margin-bottom:6px;
+}
+.staff-role{
+  font-family:'Space Grotesk',sans-serif;
+  font-size:.85rem;letter-spacing:1.5px;text-transform:uppercase;
+  color:var(--blue-bright);
+  margin-bottom:18px;
+}
+.staff-bio{color:var(--text-dim);font-size:.92rem}
+
+/* ============ CONTACT / CTA ============ */
+.contact-cta{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:30px;
+  padding:60px 40px;
+  text-align:center;
+  max-width:900px;margin:0 auto;
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+  position:relative;overflow:hidden;
+}
+.contact-cta::before{
+  content:'';position:absolute;
+  width:300px;height:300px;border-radius:50%;
+  background:radial-gradient(circle,rgba(139,92,246,.3),transparent);
+  top:-100px;left:-100px;filter:blur(40px);
+}
+.contact-cta::after{
+  content:'';position:absolute;
+  width:300px;height:300px;border-radius:50%;
+  background:radial-gradient(circle,rgba(59,130,246,.3),transparent);
+  bottom:-100px;right:-100px;filter:blur(40px);
+}
+.contact-cta > *{position:relative;z-index:1}
+.contact-cta h2{
+  font-size:clamp(1.8rem,4vw,2.8rem);
+  margin-bottom:16px;
+}
+.contact-cta p{color:var(--text-dim);margin-bottom:30px;font-size:1.05rem}
+.btn-wa{
+  background:#25d366;color:#fff;
+  padding:16px 36px;border-radius:50px;
+  font-family:'Space Grotesk',sans-serif;
+  font-weight:700;font-size:1rem;
+  display:inline-flex;align-items:center;gap:10px;
+  box-shadow:0 10px 30px rgba(37,211,102,.4);
+  transition:all .3s;
+}
+.btn-wa:hover{transform:translateY(-3px);box-shadow:0 15px 40px rgba(37,211,102,.6)}
+.btn-wa svg{width:22px;height:22px;fill:currentColor}
+
+/* ============ FOOTER ============ */
+.footer{
+  padding:50px 6% 30px;
+  border-top:1px solid var(--border);
+  background:rgba(3,3,10,.7);
+  backdrop-filter:blur(10px);
+  text-align:center;
+}
+.footer .brand{display:inline-block;margin-bottom:14px}
+.footer p{color:var(--text-dim);font-size:.9rem;margin-bottom:8px}
+.footer-credit{font-size:.85rem;color:var(--text-dim);opacity:.7}
+
+/* ============ CART DRAWER ============ */
+.cart-overlay{
+  position:fixed;inset:0;
+  background:rgba(0,0,0,.6);
+  backdrop-filter:blur(4px);
+  z-index:200;opacity:0;pointer-events:none;
+  transition:opacity .3s;
+}
+.cart-overlay.open{opacity:1;pointer-events:auto}
+.cart-drawer{
+  position:fixed;top:0;right:0;
+  width:min(420px,100%);
+  height:100vh;
+  background:linear-gradient(180deg,#0a0a1f 0%,#03030a 100%);
+  border-left:1px solid var(--border);
+  z-index:201;
+  transform:translateX(100%);
+  transition:transform .35s cubic-bezier(.4,0,.2,1);
+  display:flex;flex-direction:column;
+  box-shadow:-10px 0 40px rgba(0,0,0,.5);
+}
+.cart-drawer.open{transform:translateX(0)}
+.cart-header{
+  padding:24px 28px;
+  border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+}
+.cart-header h3{
+  font-size:1.3rem;
+  background:var(--gradient-bright);
+  -webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+.cart-close{
+  width:36px;height:36px;border-radius:50%;
+  background:rgba(139,92,246,.12);
+  display:grid;place-items:center;
+  transition:all .2s;
+}
+.cart-close:hover{background:rgba(139,92,246,.25);transform:rotate(90deg)}
+.cart-close svg{width:18px;height:18px;stroke:var(--text)}
+.cart-items{
+  flex:1;overflow-y:auto;
+  padding:20px 28px;
+}
+.cart-empty{
+  text-align:center;color:var(--text-dim);
+  padding:60px 20px;
+}
+.cart-empty svg{width:60px;height:60px;stroke:var(--border);fill:none;stroke-width:1.5;margin:0 auto 18px}
+.cart-item{
+  display:flex;gap:14px;align-items:center;
+  padding:14px 0;
+  border-bottom:1px solid rgba(139,92,246,.12);
+}
+.cart-item-icon{
+  width:44px;height:44px;border-radius:10px;
+  background:rgba(139,92,246,.15);
+  display:grid;place-items:center;flex-shrink:0;
+}
+.cart-item-icon svg{width:22px;height:22px;stroke:var(--purple-bright);fill:none;stroke-width:2}
+.cart-item-info{flex:1;min-width:0}
+.cart-item-name{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:.95rem;margin-bottom:2px}
+.cart-item-price{font-size:.85rem;color:var(--blue-bright)}
+.cart-item-qty{display:flex;align-items:center;gap:8px;margin-top:6px}
+.qty-btn{
+  width:24px;height:24px;border-radius:6px;
+  background:rgba(139,92,246,.15);
+  display:grid;place-items:center;
+  font-weight:700;font-size:.85rem;color:var(--purple-bright);
+  transition:all .2s;
+}
+.qty-btn:hover{background:var(--gradient-bright);color:#fff}
+.qty-num{font-size:.9rem;font-weight:600;min-width:20px;text-align:center}
+.cart-item-remove{
+  background:none;color:#ff5577;
+  font-size:1.2rem;padding:4px 8px;
+  transition:transform .2s;
+}
+.cart-item-remove:hover{transform:scale(1.3)}
+.cart-footer{
+  padding:24px 28px;
+  border-top:1px solid var(--border);
+  background:rgba(0,0,0,.3);
+}
+.cart-total{
+  display:flex;justify-content:space-between;align-items:center;
+  margin-bottom:18px;
+}
+.cart-total-label{color:var(--text-dim);font-size:.95rem}
+.cart-total-amount{
+  font-family:'Orbitron',sans-serif;
+  font-size:1.6rem;font-weight:700;
+  background:var(--gradient-bright);
+  -webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+.btn-checkout{
+  width:100%;padding:14px;
+  background:#25d366;color:#fff;
+  border-radius:12px;
+  font-family:'Space Grotesk',sans-serif;
+  font-weight:700;font-size:1rem;
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  box-shadow:0 8px 20px rgba(37,211,102,.3);
+  transition:all .25s;
+}
+.btn-checkout:hover{background:#1eb858;transform:translateY(-2px)}
+.btn-checkout:disabled{background:rgba(255,255,255,.1);color:var(--text-dim);box-shadow:none;cursor:not-allowed}
+.btn-checkout svg{width:20px;height:20px;fill:currentColor}
+
+/* ============ TOAST ============ */
+.toast{
+  position:fixed;
+  bottom:30px;left:50%;
+  transform:translateX(-50%) translateY(120%);
+  background:rgba(20,18,45,.95);
+  border:1px solid var(--purple);
+  padding:14px 24px;border-radius:50px;
+  font-family:'Space Grotesk',sans-serif;
+  font-weight:500;font-size:.95rem;
+  color:var(--text);
+  box-shadow:0 10px 40px rgba(139,92,246,.4);
+  z-index:300;
+  transition:transform .4s cubic-bezier(.2,1.6,.5,1);
+  display:flex;align-items:center;gap:10px;
+  backdrop-filter:blur(10px);
+}
+.toast.show{transform:translateX(-50%) translateY(0)}
+.toast svg{width:18px;height:18px;stroke:var(--purple-bright);fill:none;stroke-width:2.5}
+
+/* ============ SCROLL REVEAL ============ */
+.reveal{
+  opacity:0;
+  transform:translateY(40px);
+  transition:opacity .8s ease,transform .8s ease;
+}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-delay-1{transition-delay:.1s}
+.reveal-delay-2{transition-delay:.2s}
+.reveal-delay-3{transition-delay:.3s}
+
+/* ============ RESPONSIVE ============ */
+@media (max-width:768px){
+  .nav-menu{
+    position:fixed;top:70px;left:0;right:0;
+    background:rgba(3,3,10,.95);
+    backdrop-filter:blur(20px);
+    flex-direction:column;
+    padding:30px 6%;
+    gap:18px;
+    border-bottom:1px solid var(--border);
+    transform:translateY(-150%);
+    transition:transform .35s;
+  }
+  .nav-menu.open{transform:translateY(0)}
+  .hamburger{display:flex}
+  .hero-stats{gap:28px}
+  .stat-num{font-size:1.8rem}
+  .section{padding:70px 5%}
+  .contact-cta{padding:40px 24px}
+  .tier-card.featured{transform:none}
+  .tier-card.featured:hover{transform:translateY(-8px)}
+}
+
+/* Scrollbar */
+::-webkit-scrollbar{width:8px}
+::-webkit-scrollbar-track{background:#03030a}
+::-webkit-scrollbar-thumb{background:var(--purple);border-radius:4px}
+::-webkit-scrollbar-thumb:hover{background:var(--purple-bright)}
+</style>
+</head>
+<body>
+
+<!-- Black Hole Canvas Background -->
+<canvas id="blackhole-canvas"></canvas>
+<div class="bg-stars"></div>
+
+<!-- ============ NAVBAR ============ -->
+<nav class="navbar">
+  <a href="#home" class="brand">DOKJA<span>DEV</span></a>
+  <ul class="nav-menu" id="navMenu">
+    <li><a href="#website">Website</a></li>
+    <li><a href="#server">Server Setup</a></li>
+    <li><a href="#minecraft">Minecraft</a></li>
+    <li><a href="#roblox">Akun Roblox</a></li>
+    <li><a href="#staff">Staff</a></li>
+    <li><a href="#contact">Kontak</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="cart-btn" id="cartBtn" aria-label="Buka Keranjang">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+      <span class="cart-badge" id="cartBadge">0</span>
+    </button>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="home">
+  <div class="hero-inner">
+    <span class="hero-tag">✦ Solusi Digital & Gaming Terjangkau</span>
+    <h1>Selamat Datang di <span class="grad">Dokja Dev</span></h1>
+    <p>Jasa pembuatan website, setup server, skin Minecraft, dan akun Roblox dengan harga ramah di kantong. Kualitas premium, pengerjaan cepat, support 24/7.</p>
+    <div class="hero-cta">
+      <a href="#website" class="btn btn-primary">Lihat Layanan</a>
+      <a href="#contact" class="btn btn-outline">Hubungi Kami</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><div class="stat-num">100+</div><div class="stat-label">Proyek Selesai</div></div>
+      <div class="stat"><div class="stat-num">24/7</div><div class="stat-label">Support</div></div>
+      <div class="stat"><div class="stat-num">30K</div><div class="stat-label">Mulai Dari</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WEBSITE ============ -->
+<section class="section" id="website">
+  <div class="section-head reveal">
+    <span class="section-tag">Layanan Unggulan</span>
+    <h2 class="section-title">Jasa Pembuatan <span class="grad">Website</span></h2>
+    <p class="section-sub">Website profesional untuk bisnis, portfolio, atau komunitas Anda. Mulai Rp30.000 saja!</p>
+  </div>
+  <div class="product-grid">
+    <div class="product-card reveal">
+      <div class="product-icon"><svg viewBox="0 0 24 24"><path d="M3 3h18v18H3z"/><path d="M3 9h18M9 21V9"/></svg></div>
+      <h3 class="product-name">Website Landing Page</h3>
+      <p class="product-desc">Satu halaman profesional cocok untuk portofolio atau promo bisnis.</p>
+      <div class="product-price">Rp30.000<small> / project</small></div>
+      <button class="btn-add" data-id="web-landing" data-name="Website Landing Page" data-price="30000">
+        <svg viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+        Tambah ke Keranjang
+      </button>
+    </div>
+    <div class="product-card reveal reveal-delay-1">
+      <div class="product-icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 12h18M12 3v18"/></svg></div>
+      <h3 class="product-name">Website Bisnis (Multi-Page)</h3>
+      <p class="product-desc">5-7 halaman lengkap: Home, About, Services, Gallery, Contact, dll.</p>
+      <div class="product-price">Rp50.000<small> / project</small></div>
+      <button class="btn-add" data-id="web-bisnis" data-name="Website Bisnis Multi-Page" data-price="50000">
+        <svg viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+        Tambah ke Keranjang
+      </button>
+    </div>
+    <div class="product-card reveal reveal-delay-2">
+      <div class="product-icon"><svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/></svg></div>
+      <h3 class="product-name">Website Toko Online</h3>
+      <p class="product-desc">Toko online dengan keranjang, katalog produk, dan integrasi WhatsApp.</p>
+      <div class="product-price">Rp60.000<small> / project</small></div>
+      <button class="btn-add" data-id="web-toko" data-name="Website Toko Online" data-price="60000">
+        <svg viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+        Tambah ke Keranjang
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SERVER SETUP ============ -->
+<section class="section" id="server">
+  <div class="section-head reveal">
+    <span class="section-tag">Infrastruktur</span>
+    <h2 class="section-title">Jasa <span class="grad">Server Setup</span></h2>
+    <p class="section-sub">Setup server profesional untuk Discord maupun Minecraft. Harga flat Rp50.000!</p>
+  </div>
+  <div class="product-grid">
+    <div class="product-card reveal">
+      <div class="product-icon"><svg viewBox="0 0 24 24"><path d="M5 16L3 7l5.5 5L12 4l3.5 8L21 7l-2 9"/><path d="M5 16h14M5 20h14"/></svg></div>
+      <h3 class="product-name">Setup Server Discord</h3>
+      <p class="product-desc">Pengaturan roles, channels, bot, permission, dan tampilan server profesional.</p>
+      <div class="product-price">Rp50.000<small> / server</small></div>
+      <button class="btn-add" data-id="srv-discord" data-name="Setup Server Discord" data-price="50000">
+        <svg viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+        Tambah ke Keranjang
+      </button>
+    </div>
+    <div class="product-card reveal reveal-delay-1">
+      <div class="product-icon"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10v4M10 10v4M14 10v4M18 10v4"/></svg></div>
+      <h3 class="product-name">Setup Server Minecraft</h3>
+      <p class="product-desc">Konfigurasi server Minecraft (Spigot/Paper), plugin, dan pengaturan performa.</p>
+      <div class="product-price">Rp50.000<small> / server</small></div>
+      <button class="btn-add" data-id="srv-mc" data-name="Setup Server Minecraft" data-price="50000">
+        <svg viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+        Tambah ke Keranjang
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MINECRAFT SKINS ============ -->
+<section class="section" id="minecraft">
+  <div class="section-head reveal">
+    <span class="section-tag">Gaming</span>
+    <h2 class="section-title">Skin <span class="grad">Minecraft</span></h2>
+    <p class="section-sub">Skin custom berkualitas untuk karakter Minecraft Anda. Mulai Rp15.000 per skin!</p>
+  </div>
+  <div class="product-grid">
+    <div class="product-card reveal">
+      <div class="product-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M6 14v6M18 14v6M9 14v6M15 14v6"/></svg></div>
+      <h3 class="product-name">Skin Minecraft Basic</h3>
+      <p class="product-desc">1 skin custom sederhana dengan tema bebas sesuai request Anda.</p>
+      <div class="product-price">Rp15.000<small> / skin</small></div>
+      <button class="btn-add" data-id="mc-basic" data-name="Skin Minecraft Basic" data-price="15000">
+        <svg viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+        Tambah ke Keranjang
+      </button>
+    </div>
+    <div class="product-card reveal reveal-delay-1">
+      <div class="product-icon"><svg viewBox="0 0 24 24"><path d="M12 2l3 7 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"/></svg></div>
+      <h3 class="product-name">Skin Minecraft HD Detail</h3>
+      <p class="product-desc">Skin high-detail dengan shading dan animasi khusus, hasil profesional.</p>
+      <div class="product-price">Rp25.000<small> / skin</small></div>
+      <button class="btn-add" data-id="mc-hd" data-name="Skin Minecraft HD Detail" data-price="25000">
+        <svg viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+        Tambah ke Keranjang
+      </button>
+    </div>
+    <div class="product-card reveal reveal-delay-2">
+      <div class="product-icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg></div>
+      <h3 class="product-name">Paket 3 Skin Bundle</h3>
+      <p class="product-desc">Hemat! 3 skin custom sekaligus dengan tema berbeda, cocok untuk squad.</p>
+      <div class="product-price">Rp40.000<small> / bundle</small></div>
+      <button class="btn-add" data-id="mc-bundle" data-name="Paket 3 Skin Minecraft Bundle" data-price="40000">
+        <svg viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+        Tambah ke Keranjang
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ROBLOX ACCOUNTS ============ -->
+<section class="section" id="roblox">
+  <div class="section-head reveal">
+    <span class="section-tag">Gaming Accounts</span>
+    <h2 class="section-title">Akun <span class="grad">Roblox</span></h2>
+    <p class="section-sub">Akun Roblox dengan berbagai spek & Robux. Pilih paket sesuai kebutuhan Anda!</p>
+  </div>
+  <div class="tier-grid">
+    <div class="tier-card reveal">
+      <h3 class="tier-name">Starter</h3>
+      <p class="tier-tagline">Cocok untuk pemula yang ingin main aman</p>
+      <div class="tier-price">Rp50K</div>
+      <ul class="tier-features">
+        <li>Robux 100</li>
+        <li>Level akun: Newbie</li>
+        <li>Tanpa item rare</li>
+        <li>Email bisa diganti</li>
+        <li>Garansi 7 hari</li>
+      </ul>
+      <button class="btn-add" data-id="roblox-starter" data-name="Akun Roblox - Starter" data-price="50000">
+        <svg viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+        Tambah ke Keranjang
+      </button>
+    </div>
+    <div class="tier-card featured reveal reveal-delay-1">
+      <h3 class="tier-name">Pro</h3>
+      <p class="tier-tagline">Pilihan terpopuler, value terbaik</p>
+      <div class="tier-price">Rp150K</div>
+      <ul class="tier-features">
+        <li>Robux 800</li>
+        <li>Level akun: Mid-level</li>
+        <li>5-10 item rare</li>
+        <li>Beberapa game pass</li>
+        <li>Email bisa diganti</li>
+        <li>Garansi 14 hari</li>
+      </ul>
+      <button class="btn-add" data-id="roblox-pro" data-name="Akun Roblox - Pro" data-price="150000">
+        <svg viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+        Tambah ke Keranjang
+      </button>
+    </div>
+    <div class="tier-card reveal reveal-delay-2">
+      <h3 class="tier-name">Ultimate</h3>
+      <p class="tier-tagline">Untuk kolektor & pro player sejati</p>
+      <div class="tier-price">Rp500K</div>
+      <ul class="tier-features">
+        <li>Robux 5.000+</li>
+        <li>Level akun: Veteran</li>
+        <li>20+ item rare & limited</li>
+        <li>Banyak game pass premium</li>
+        <li>Achievement lengkap</li>
+        <li>Email bisa diganti</li>
+        <li>Garansi 30 hari</li>
+      </ul>
+      <button class="btn-add" data-id="roblox-ultimate" data-name="Akun Roblox - Ultimate" data-price="500000">
+        <svg viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+        Tambah ke Keranjang
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STAFF ============ -->
+<section class="section" id="staff">
+  <div class="section-head reveal">
+    <span class="section-tag">Tim Kami</span>
+    <h2 class="section-title">Meet The <span class="grad">Staff</span></h2>
+    <p class="section-sub">Tim profesional di balik setiap layanan Dokja Dev.</p>
+  </div>
+  <div class="staff-grid">
+    <div class="staff-card reveal">
+      <div class="staff-avatar">A</div>
+      <h3 class="staff-name">Alif</h3>
+      <p class="staff-role">Administrator</p>
+      <p class="staff-bio">Memimpin operasional Dokja Dev dengan pengalaman lebih dari 3 tahun di bidang development & manajemen tim. Menjamin kualitas setiap proyek yang dikerjakan.</p>
+    </div>
+    <div class="staff-card reveal reveal-delay-1">
+      <div class="staff-avatar">F</div>
+      <h3 class="staff-name">Fairel</h3>
+      <p class="staff-role">IT Support</p>
+      <p class="staff-bio">Bertanggung jawab atas infrastruktur teknis, troubleshooting, dan support pelanggan 24/7. Memastikan setiap layanan berjalan lancar tanpa hambatan.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="section" id="contact">
+  <div class="contact-cta reveal">
+    <h2>Siap Membuat <span class="grad">Pesanan</span> Anda?</h2>
+    <p>Chat langsung via WhatsApp untuk konsultasi gratis atau tanya-tanya sebelum order. Tim kami siap membantu!</p>
+    <a href="https://wa.me/6285693563857" target="_blank" rel="noopener" class="btn-wa" id="contactWaBtn">
+      <svg viewBox="0 0 24 24"><path d="M17.6 6.31999C16.8 5.49999 15.7 4.99999 14.5 4.79999C13.4 4.69999 12.3 4.79999 11.3 5.19999C9.4 5.89999 7.9 7.39999 7.2 9.29999C6.5 11.2 6.6 13.3 7.5 15.1L6.6 19.4L11 18.5C11.8 18.9 12.7 19.1 13.6 19.1C15.7 19.1 17.7 18.2 19.1 16.6C20.5 15 21.1 12.9 20.7 10.9C20.4 9.19999 19.7 7.59999 17.6 6.31999ZM13.6 17.5C12.8 17.5 12 17.3 11.3 17L11.1 16.9L8.5 17.5L9.1 14.9L9 14.7C8.3 13.5 8.1 12.1 8.5 10.8C8.9 9.49999 9.9 8.39999 11.2 7.89999C12.5 7.39999 14 7.49999 15.2 8.19999C16.4 8.89999 17.3 10.1 17.5 11.5C17.8 12.9 17.4 14.4 16.5 15.5C15.6 16.7 14.6 17.5 13.6 17.5Z"/></svg>
+      Chat via WhatsApp
+    </a>
+    <p style="margin-top:18px;font-size:.9rem;color:var(--text-dim)">+62 856-9356-3857</p>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <a href="#home" class="brand">DOKJA<span>DEV</span></a>
+  <p>Jasa pembuatan website, server setup, Minecraft skins & akun Roblox terjangkau.</p>
+  <p class="footer-credit">© 2026 Dokja Dev. All rights reserved. Made with ✦ by Alif & Fairel.</p>
+</footer>
+
+<!-- ============ CART DRAWER ============ -->
+<div class="cart-overlay" id="cartOverlay"></div>
+<aside class="cart-drawer" id="cartDrawer">
+  <div class="cart-header">
+    <h3>Keranjang Pesanan</h3>
+    <button class="cart-close" id="cartClose" aria-label="Tutup">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+    </button>
+  </div>
+  <div class="cart-items" id="cartItems">
+    <div class="cart-empty">
+      <svg viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+      <p>Keranjang masih kosong.<br>Yuk pilih layanan favoritmu!</p>
+    </div>
+  </div>
+  <div class="cart-footer">
+    <div class="cart-total">
+      <span class="cart-total-label">Total</span>
+      <span class="cart-total-amount" id="cartTotal">Rp0</span>
+    </div>
+    <button class="btn-checkout" id="btnCheckout" disabled>
+      <svg viewBox="0 0 24 24"><path d="M17.6 6.31999C16.8 5.49999 15.7 4.99999 14.5 4.79999C13.4 4.69999 12.3 4.79999 11.3 5.19999C9.4 5.89999 7.9 7.39999 7.2 9.29999C6.5 11.2 6.6 13.3 7.5 15.1L6.6 19.4L11 18.5C11.8 18.9 12.7 19.1 13.6 19.1C15.7 19.1 17.7 18.2 19.1 16.6C20.5 15 21.1 12.9 20.7 10.9C20.4 9.19999 19.7 7.59999 17.6 6.31999ZM13.6 17.5C12.8 17.5 12 17.3 11.3 17L11.1 16.9L8.5 17.5L9.1 14.9L9 14.7C8.3 13.5 8.1 12.1 8.5 10.8C8.9 9.49999 9.9 8.39999 11.2 7.89999C12.5 7.39999 14 7.49999 15.2 8.19999C16.4 8.89999 17.3 10.1 17.5 11.5C17.8 12.9 17.4 14.4 16.5 15.5C15.6 16.7 14.6 17.5 13.6 17.5Z"/></svg>
+      Checkout via WhatsApp
+    </button>
+  </div>
+</aside>
+
+<!-- ============ TOAST ============ -->
+<div class="toast" id="toast">
+  <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>
+  <span id="toastMsg">Ditambahkan ke keranjang!</span>
+</div>
+
+<script>
+/* ============ BLACK HOLE CANVAS ============ */
+(function(){
+  const canvas = document.getElementById('blackhole-canvas');
+  const ctx = canvas.getContext('2d');
+  let w, h, cx, cy;
+  let particles = [];
+  let time = 0;
+
+  function resize(){
+    w = canvas.width = window.innerWidth;
+    h = canvas.height = window.innerHeight;
+    cx = w/2; cy = h/2;
+    initParticles();
+  }
+
+  function initParticles(){
+    particles = [];
+    const count = Math.min(220, Math.floor(w*h/8000));
+    for(let i=0; i<count; i++){
+      const angle = Math.random()*Math.PI*2;
+      const dist = 150 + Math.random()*Math.max(w,h)*0.6;
+      particles.push({
+        angle: angle,
+        dist: dist,
+        speed: 0.0008 + Math.random()*0.002,
+        size: Math.random()*1.6 + 0.3,
+        hue: 250 + Math.random()*60,
+        alpha: 0.3 + Math.random()*0.6,
+        z: Math.random()
+      });
+    }
+  }
+
+  function draw(){
+    ctx.fillStyle = 'rgba(3,3,10,0.25)';
+    ctx.fillRect(0,0,w,h);
+
+    // accretion disk glow
+    const grd = ctx.createRadialGradient(cx,cy,30,cx,cy,260);
+    grd.addColorStop(0,'rgba(168,85,247,0.0)');
+    grd.addColorStop(0.3,'rgba(168,85,247,0.35)');
+    grd.addColorStop(0.5,'rgba(96,165,250,0.25)');
+    grd.addColorStop(0.8,'rgba(59,130,246,0.08)');
+    grd.addColorStop(1,'rgba(0,0,0,0)');
+    ctx.fillStyle = grd;
+    ctx.beginPath();
+    ctx.arc(cx,cy,260,0,Math.PI*2);
+    ctx.fill();
+
+    // swirling particles being pulled in
+    particles.forEach(p=>{
+      p.angle += p.speed * (1 + (300/Math.max(p.dist,40)));
+      p.dist -= 0.25 * (1 - p.z*0.5);
+      if(p.dist < 60){
+        p.dist = 250 + Math.random()*Math.max(w,h)*0.5;
+        p.angle = Math.random()*Math.PI*2;
+      }
+      const x = cx + Math.cos(p.angle)*p.dist;
+      const y = cy + Math.sin(p.angle)*p.dist*0.35; // ellipse for disk
+      const fade = Math.min(1, (p.dist-60)/200);
+      ctx.fillStyle = `hsla(${p.hue},90%,65%,${p.alpha*fade})`;
+      ctx.beginPath();
+      ctx.arc(x,y,p.size,0,Math.PI*2);
+      ctx.fill();
+
+      // streak
+      const x2 = cx + Math.cos(p.angle-0.05)*p.dist;
+      const y2 = cy + Math.sin(p.angle-0.05)*p.dist*0.35;
+      ctx.strokeStyle = `hsla(${p.hue},90%,65%,${p.alpha*fade*0.4})`;
+      ctx.lineWidth = p.size*0.5;
+      ctx.beginPath();
+      ctx.moveTo(x,y);
+      ctx.lineTo(x2,y2);
+      ctx.stroke();
+    });
+
+    // event horizon (black sphere)
+    const eh = ctx.createRadialGradient(cx,cy,0,cx,cy,80);
+    eh.addColorStop(0,'#000');
+    eh.addColorStop(0.7,'#000');
+    eh.addColorStop(0.85,'rgba(20,10,40,0.9)');
+    eh.addColorStop(1,'rgba(20,10,40,0)');
+    ctx.fillStyle = eh;
+    ctx.beginPath();
+    ctx.arc(cx,cy,80,0,Math.PI*2);
+    ctx.fill();
+
+    // photon ring
+    ctx.strokeStyle = 'rgba(168,85,247,0.6)';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.arc(cx,cy,82,0,Math.PI*2);
+    ctx.stroke();
+
+    // outer glow
+    const outerGrd = ctx.createRadialGradient(cx,cy,80,cx,cy,300);
+    outerGrd.addColorStop(0,'rgba(139,92,246,0.15)');
+    outerGrd.addColorStop(1,'rgba(0,0,0,0)');
+    ctx.fillStyle = outerGrd;
+    ctx.beginPath();
+    ctx.arc(cx,cy,300,0,Math.PI*2);
+    ctx.fill();
+
+    time += 0.01;
+    requestAnimationFrame(draw);
+  }
+
+  window.addEventListener('resize', resize);
+  resize();
+  draw();
+})();
+
+/* ============ NAV / HAMBURGER ============ */
+const hamburger = document.getElementById('hamburger');
+const navMenu = document.getElementById('navMenu');
+hamburger.addEventListener('click', ()=>{
+  hamburger.classList.toggle('active');
+  navMenu.classList.toggle('open');
+});
+navMenu.querySelectorAll('a').forEach(a=>{
+  a.addEventListener('click', ()=>{
+    hamburger.classList.remove('active');
+    navMenu.classList.remove('open');
+  });
+});
+
+/* ============ CART SYSTEM ============ */
+const WHATSAPP_NUMBER = '6285693563857';
+let cart = [];
+
+const cartBtn = document.getElementById('cartBtn');
+const cartDrawer = document.getElementById('cartDrawer');
+const cartOverlay = document.getElementById('cartOverlay');
+const cartClose = document.getElementById('cartClose');
+const cartItems = document.getElementById('cartItems');
+const cartBadge = document.getElementById('cartBadge');
+const cartTotal = document.getElementById('cartTotal');
+const btnCheckout = document.getElementById('btnCheckout');
+const toast = document.getElementById('toast');
+const toastMsg = document.getElementById('toastMsg');
+
+function openCart(){
+  cartDrawer.classList.add('open');
+  cartOverlay.classList.add('open');
+}
+function closeCart(){
+  cartDrawer.classList.remove('open');
+  cartOverlay.classList.remove('open');
+}
+cartBtn.addEventListener('click', openCart);
+cartClose.addEventListener('click', closeCart);
+cartOverlay.addEventListener('click', closeCart);
+
+function formatRupiah(n){
+  return 'Rp' + n.toLocaleString('id-ID');
+}
+
+function showToast(msg){
+  toastMsg.textContent = msg;
+  toast.classList.add('show');
+  clearTimeout(showToast._t);
+  showToast._t = setTimeout(()=>toast.classList.remove('show'), 2200);
+}
+
+function updateCartUI(){
+  const totalQty = cart.reduce((s,i)=>s+i.qty,0);
+  cartBadge.textContent = totalQty;
+  if(totalQty>0) cartBadge.classList.add('show');
+  else cartBadge.classList.remove('show');
+
+  if(cart.length === 0){
+    cartItems.innerHTML = `<div class="cart-empty">
+      <svg viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+      <p>Keranjang masih kosong.<br>Yuk pilih layanan favoritmu!</p>
+    </div>`;
+    btnCheckout.disabled = true;
+  } else {
+    cartItems.innerHTML = cart.map(item=>`
+      <div class="cart-item">
+        <div class="cart-item-icon"><svg viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg></div>
+        <div class="cart-item-info">
+          <div class="cart-item-name">${item.name}</div>
+          <div class="cart-item-price">${formatRupiah(item.price)}</div>
+          <div class="cart-item-qty">
+            <button class="qty-btn" onclick="changeQty('${item.id}',-1)">−</button>
+            <span class="qty-num">${item.qty}</span>
+            <button class="qty-btn" onclick="changeQty('${item.id}',1)">+</button>
+          </div>
+        </div>
+        <button class="cart-item-remove" onclick="removeItem('${item.id}')" aria-label="Hapus">×</button>
+      </div>
+    `).join('');
+    btnCheckout.disabled = false;
+  }
+  const total = cart.reduce((s,i)=>s+(i.price*i.qty),0);
+  cartTotal.textContent = formatRupiah(total);
+}
+
+function addToCart(id, name, price){
+  const existing = cart.find(i=>i.id===id);
+  if(existing){
+    existing.qty++;
+  } else {
+    cart.push({id, name, price, qty:1});
+  }
+  updateCartUI();
+  showToast(`${name} ditambahkan!`);
+}
+
+window.changeQty = function(id, delta){
+  const item = cart.find(i=>i.id===id);
+  if(!item) return;
+  item.qty += delta;
+  if(item.qty <= 0){
+    cart = cart.filter(i=>i.id!==id);
+  }
+  updateCartUI();
+};
+window.removeItem = function(id){
+  cart = cart.filter(i=>i.id!==id);
+  updateCartUI();
+  showToast('Item dihapus dari keranjang');
+};
+
+document.querySelectorAll('.btn-add').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    const id = btn.dataset.id;
+    const name = btn.dataset.name;
+    const price = parseInt(btn.dataset.price);
+    addToCart(id, name, price);
+  });
+});
+
+/* ============ CHECKOUT TO WHATSAPP ============ */
+btnCheckout.addEventListener('click', ()=>{
+  if(cart.length === 0) return;
+  let msg = `*Halo Dokja Dev!*\n\nSaya ingin memesan layanan berikut:\n\n`;
+  cart.forEach((item, idx)=>{
+    msg += `${idx+1}. ${item.name}\n`;
+    msg += `   Qty: ${item.qty} × ${formatRupiah(item.price)} = ${formatRupiah(item.price*item.qty)}\n\n`;
+  });
+  const total = cart.reduce((s,i)=>s+(i.price*i.qty),0);
+  msg += `\n*TOTAL: ${formatRupiah(total)}*\n\nMohon info untuk proses selanjutnya. Terima kasih! 🙏`;
+  const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+  window.open(url, '_blank');
+});
+
+/* ============ SCROLL REVEAL ============ */
+const revealObserver = new IntersectionObserver((entries)=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      entry.target.classList.add('visible');
+      revealObserver.unobserve(entry.target);
+    }
+  });
+}, {threshold:0.12, rootMargin:'0px 0px -60px 0px'});
+
+document.querySelectorAll('.reveal').forEach(el=>revealObserver.observe(el));
+
+/* ============ NAVBAR SCROLL EFFECT ============ */
+const navbar = document.querySelector('.navbar');
+window.addEventListener('scroll', ()=>{
+  if(window.scrollY > 30){
+    navbar.style.padding = '12px 6%';
+    navbar.style.background = 'rgba(3,3,10,0.92)';
+  } else {
+    navbar.style.padding = '18px 6%';
+    navbar.style.background = 'rgba(3,3,10,0.65)';
+  }
+});
+
+/* initial cart UI */
+updateCartUI();
+</script>
+
+</body>
+</html>
